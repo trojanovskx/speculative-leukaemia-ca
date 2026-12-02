@@ -1,8 +1,12 @@
 Speculative Leukaemia Treatment: An Interactive Cellular Automaton
 
+
+
 1. Introduction
 
 This project is a full-screen cellular automaton based on Conway's Game of Life (Mitchell, 2009). When I first watched the simulation evolve, its spreading, competing and settling patterns reminded me of how I imagined cancer growing in the body, and how a treatment might fight it. Further research showed that cellular automata are in fact used in cancer research to model leukaemia (Saikawa et al., 2025), so I built the concept around this connection. The viewer uses the mouse or trackpad to inject "medicine" into a living grid that represents malignant cells in the blood. Injected cells are shown in red, and their offspring inherit the medicine, so each dose spreads, competes with the surrounding cells and eventually settles into stable structures. The work is not a medical model. It uses the simulation as a metaphor for the interaction between treatment and disease.
+
+
 
 
 2. Background
@@ -10,6 +14,8 @@ This project is a full-screen cellular automaton based on Conway's Game of Life 
 Leukaemia is a cancer of the blood in which abnormal cells multiply and crowd out healthy ones. One of the most promising recent treatments is chimeric antigen receptor (CAR) T-cell therapy, often called a "living drug": a patient's own immune cells are genetically engineered to recognise and destroy cancer cells, and have proved particularly effective against some leukaemias (Sun et al., 2024). The idea of a treatment that is alive, one that multiplies, spreads and competes inside the body, is the starting point for this project. It reimagines that idea as a metaphorical, interactive artwork.
 
 Cellular automata, grids of simple cells that update according to local rules, are also used as a scientific tool in leukaemia research. They can simulate complex biological systems with simple rules on a lattice, and reveal emergent behaviour across space and time (Saikawa et al., 2025, p. 3). Saikawa et al. (2025) used a three-dimensional cellular automaton to model leukaemic stem cells in acute myeloid leukaemia (AML) during chemotherapy. They found that stem cells persisting after treatment were associated with a higher risk of relapse (p. 1), a serious problem in a disease where more than half of adult patients relapse (p. 2). Where their model is designed to predict clinical outcomes, this project borrows the same principle (cells competing on a grid under local rules) for artistic rather than predictive purposes.
+
+
 
 
 3. Implementation
@@ -43,9 +49,13 @@ Injected cells become alive in the current grid and, from the next generation, f
 Colour makes the system readable. On a purple background representing the bloodstream, yellow cells are actively spreading malignant cells and green cells are stable cancerous cells, alive for ten or more consecutive generations. Red marks the medicine and its offspring, also evoking healthy red blood cells, while dark red marks medicine that has settled into stable structures. Medicine is checked first, so treated cells always appear red. Space restarts the simulation and Esc exits.
 
 
+
+
 4. Results
 
 https://www.youtube.com/watch?v=oACrhJuuUeQ
+
+
 
 
 5. Reflection
@@ -59,6 +69,8 @@ The main limitation of the project is conceptual: the medicine follows exactly t
 For simplicity, the injection currently uses a fixed five-cell pattern. A randomised injection pattern would make each dose unique and less predictable, better reflecting the variability of real treatment. A larger step would be to replace the Game of Life with rules designed specifically for this subject, informed by how leukaemia treatments recognise and kill cancer cells (Sun et al., 2024). Further improvements could include using NumPy to improve performance (increased frame rate, higher resolution and smaller cells) or on-screen count of medicine and cancer cells.
 	
 Use of AI - I used Claude (Anthropic, 2026) as a learning aid throughout the project. I mainly used it to break the work into instructions and milestones, and to explain the parts of pygame-ce I needed (the display, the event loop, mouse events and drawing). I then wrote the code from these written instructions. I also used it to help build the logic of some methods, mainly the medicine lineage (medicine_parents and update in mouse_injection.py) when I reached a dead end. It supplied example code, which I then tried to rebuild and adapt myself until I understood the logic. All code was integrated, tested and debugged by me, and the concept, design decisions and report are my own. I also used it to help structure and rephrase parts of this report, which I then edited.
+
+
 
 
 6. How to run
@@ -75,6 +87,8 @@ Requires Python 3.10 or newer (developed with Python 3.14).
    
 
 `main.py` (the Game of Life rules) and `mouse_injection.py` (the mouse interaction) are imported by `visualiser.py`, so they don't need to be run separately.
+
+
 
 
 7. References
